@@ -16,7 +16,18 @@
 
 |                                                          |                                                                                                                                       |                                                                                     |
 |:--------------------------------------------------------:|:-------------------------------------------------------------------------------------------------------------------------------------:|:-----------------------------------------------------------------------------------:|
-|   김승현<br/>[shyuuuuni](https://github.com/shyuuuuni)   |   <img src="https://shadow-monday-80d.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F0baae395-2de4-440a-b2dc-4b1c7677bc93%2FKakaoTalk_Photo_2023-03-07-05-19-28.png?table=block&id=eb20ba76-7e68-4703-8a08-901ac24d4d90&spaceId=e6f13a01-d6e7-4b09-b064-c3c1ab00499f&width=2000&userId=&cache=v2" width="100px" />  | 안녕하세요, 배짱개미 개발자 김승현입니다.<br/><br/>☕️ 커피와 예쁜 코드를 좋아합니다. |
-|     김우석<br/>[WOOSERK](https://github.com/WOOSERK)     |   <img src="https://user-images.githubusercontent.com/63703962/207867430-4ebe7c6d-422a-4d5a-b117-486ba88a5470.jpg" width="100px" />   | 편리함을 추구하는 개발자 김우석입니다.<br/><br/>📱 더 나은 설계를 항상 고민합니다. |
-|    김지원<br/>[NaamuKim](https://github.com/NaamuKim)    |  <img src="https://user-images.githubusercontent.com/83356118/200754523-34460cee-2c24-43e1-ae22-1dc006556caa.png" width=100 alt="_">  |      개발 나무를 심고 있는 김지원입니다. <br/><br/> 🌳 읽기 좋은 코드와 생산성에 관심이 많습니다. |
-| 김태훈<br/>[taehoon1229](https://github.com/taehoon1229) | <img src="https://user-images.githubusercontent.com/63703962/207911555-4eeefedf-7682-48d5-9703-618409008a9b.jpeg" width=100 alt="_"/> |     데이터로 말하는 개발자 김태훈입니다.<br/><br/> 💾 디자인 패턴과 친해지는 중입니다.   
+|  👑 정서연<br/>[seoyeon-jung](https://github.com/shyuuuuni)   |   <img src="https://shadow-monday-80d.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F0baae395-2de4-440a-b2dc-4b1c7677bc93%2FKakaoTalk_Photo_2023-03-07-05-19-28.png?table=block&id=eb20ba76-7e68-4703-8a08-901ac24d4d90&spaceId=e6f13a01-d6e7-4b09-b064-c3c1ab00499f&width=2000&userId=&cache=v2" width="100px" />  | 안녕하세요, 개발자 정서연입니다.<br/><br/>☕️ 커피와 깔끔한 디자인을 좋아합니다. |
+|     하민성<br/>[codesche](https://github.com/codesche)     |   <img src="https://shadow-monday-80d.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2Fa0701e02-61f2-4b99-ac0f-46ef4424fe74%2FKakaoTalk_20230307_161735773.png?table=block&id=ebcd697e-145a-48c6-97d1-4898159e2fdd&spaceId=e6f13a01-d6e7-4b09-b064-c3c1ab00499f&width=2000&userId=&cache=v2" width="100px" />   | 편리함을 추구하는 개발자 김우석입니다.<br/><br/>📱 유연한 코드와 최적의 인프라를 위해 항상 고민합니다. |
+|    박진국<br/>[DeepSoupp](https://github.com/DeepSoupp)    |  <img src="https://shadow-monday-80d.notion.site/image/https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2Fb2d4e589-cca0-4b7f-8926-387c91424f1a%2FKakaoTalk_Photo_2023-03-07-23-37-12.png?table=block&id=8c637dc2-9ee4-47e0-8d88-04d3d1dfa07e&spaceId=e6f13a01-d6e7-4b09-b064-c3c1ab00499f&width=2000&userId=&cache=v2" width=100 alt="_">  |      행동으로 말하는 개발자 박진국입니다. <br/><br/> 🌳 프로젝트의 아이디어에 관심이 많으며 개발과 친해지는 중입니다. |
+|   
+
+# 프로젝트는 어떻게 진행했나요?
+
+- 프로젝트 전체 과정을 `GitHub` 내에서 관리하려고 노력했어요.
+  - `Issue 등록 - 백로그 등록 - Pull Request - CI/CD 동작 - 배포 완료` 과정을 따랐어요.
+  - [GitHub](https://github.com/DoDreamTeam/Backend), [GitHub Wiki](https://github.com/DoDreamTeam/Backend/wiki), [GitHub Projects](https://github.com/DoDreamTeam/Backend/projects?query=is%3Aopen)
+- 협업을 **잘** 하려고 노력했어요.
+  - 커밋 컨벤션, 이슈 컨벤션, PR 컨벤션 등 최대한 자세히 규칙을 정했어요. 
+  - [커밋, 이슈, PR 컨벤션](https://github.com)
+
+- 주간 스프린트별로 해당 기간에 겪은 어려움을 기록했다가 문서로 작성했어요. [개발 블로그](https://github.com/boostcampwm-2022/web06-weview/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)에 방문하시면 확인 가능해요.
