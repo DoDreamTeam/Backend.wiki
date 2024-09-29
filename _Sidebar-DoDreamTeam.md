@@ -19,6 +19,7 @@
 <summary>1주차 Tech Post</summary>
 <div markdown="1">
 
+- [[Git Rebase를 사용한 브랜치 관리(참고자료)|https://codesche.oopy.io/110de3f7-e3a8-80bf-b480-fe40de34a307]]
 
 </div>
 </details>
