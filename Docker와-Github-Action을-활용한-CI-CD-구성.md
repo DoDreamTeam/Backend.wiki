@@ -39,6 +39,36 @@ ubuntu@ip-172-31-34-164:~$ newgrp docker
 ubuntu@ip-172-31-34-164:~$ docker info
 ```
 
+### Route53
+
+- Route53 접속
+<img width="728" alt="image" src="https://github.com/user-attachments/assets/b5f5df76-75c9-46bb-9b0d-c2d1875f2b6b">
+
+
+- 호스팅 영역 > 호스팅 영역 생성
+    - name: dodream.store
+
+- 가비아 > 네임서버 설정
+```
+ns-727.awsdns-26.net
+ns-1292.awsdns-33.org
+ns-382.awsdns-47.com
+ns-1848.awsdns-39.co.uk
+```
+
+- 가비아 인증 진행
+![image](https://github.com/user-attachments/assets/96201f98-78d6-464c-86ba-da8c405729d8)
+
+- 레코드 생성
+<img width="733" alt="image" src="https://github.com/user-attachments/assets/a0fc1776-274f-4b66-9e46-361b727d90ce">
+
+<img width="726" alt="image" src="https://github.com/user-attachments/assets/37ed6f93-7473-4d29-a090-588bb89bfc44">
+
+<img width="731" alt="image" src="https://github.com/user-attachments/assets/ce66c262-949d-4ec7-9a5a-884d1e20ca2b">
+
+![image](https://github.com/user-attachments/assets/1685af70-b7c2-43c8-aab9-51d87f541872)
+
+
 ## Front
 
 ### Organization 생성 후 Front Repository 생성
