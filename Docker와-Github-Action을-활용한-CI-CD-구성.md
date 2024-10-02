@@ -1,4 +1,4 @@
-### EC2 연결 (기본 설정 완료 되었다고 가정)
+### EC2 연결 (front-back 프로젝트 구성 완료 후)
 
 ```bash
 Host my-server
