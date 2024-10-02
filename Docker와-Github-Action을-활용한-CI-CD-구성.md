@@ -429,6 +429,115 @@ tasks.named('test') {
 
 ```
 
+- HTTPS 인증 위한 작업
+
+```bash
+sudo apt-get install -y certbot python3-certbot-nginx'
+
+ubuntu@ip-172-31-2-73:~$ sudo certbot --nginx -d dodream.store -d www.dodream.store
+
+ubuntu@ip-172-31-2-73:~$ sudo certbot --nginx -d dodream.store -d www.dodream.store
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Enter email address (used for urgent renewal and security notices)
+ (Enter 'c' to cancel): codesche@gmail.com
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+Please read the Terms of Service at
+https://letsencrypt.org/documents/LE-SA-v1.4-April-3-2024.pdf. You must agree in
+order to register with the ACME server. Do you agree?
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: y
+
+Would you be willing, once your first certificate is successfully issued, to
+share your email address with the Electronic Frontier Foundation, a founding
+partner of the Let's Encrypt project and the non-profit organization that
+develops Certbot? We'd like to send you email about our work encrypting the web,
+EFF news, campaigns, and ways to support digital freedom.
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+(Y)es/(N)o: y
+```
+
+- 관련 절차 마무리한 이후에 진행
+
+```bash
+ubuntu@ip-172-31-2-73:/etc/letsencrypt$ sudo certbot --nginx -d dodream.store -d www.dodream.store
+Saving debug log to /var/log/letsencrypt/letsencrypt.log
+Requesting a certificate for dodream.store and www.dodream.store
+
+Successfully received certificate.
+Certificate is saved at: /etc/letsencrypt/live/dodream.store/fullchain.pem
+Key is saved at:         /etc/letsencrypt/live/dodream.store/privkey.pem
+This certificate expires on 2024-12-29.
+These files will be updated when the certificate renews.
+Certbot has set up a scheduled task to automatically renew this certificate in the background.
+
+Deploying certificate
+Successfully deployed certificate for dodream.store to /etc/nginx/sites-enabled/default
+Successfully deployed certificate for www.dodream.store to /etc/nginx/sites-enabled/default
+Congratulations! You have successfully enabled HTTPS on https://dodream.store and https://www.dodream.store
+
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+If you like Certbot, please consider supporting our work by:
+ * Donating to ISRG / Let's Encrypt:   https://letsencrypt.org/donate
+ * Donating to EFF:                    https://eff.org/donate-le
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+
+ubuntu@ip-172-31-2-73:/etc/letsencrypt$ ls
+accounts  archive  cli.ini  live  options-ssl-nginx.conf  renewal  renewal-hooks  ssl-dhparams.pem
+ubuntu@ip-172-31-2-73:/etc/letsencrypt$ cd live
+bash: cd: live: Permission denied
+ubuntu@ip-172-31-2-73:/etc/letsencrypt$ sudo chown -R $USER:$USER /etc/letsencrypt
+ubuntu@ip-172-31-2-73:/etc/letsencrypt$ sudo chmod -R 755 /etc/letsencrypt
+
+ubuntu@ip-172-31-2-73:/etc/letsencrypt$ cd live
+ubuntu@ip-172-31-2-73:/etc/letsencrypt/live$ ls
+README  dodream.store
+ubuntu@ip-172-31-2-73:/etc/letsencrypt/live$ cd dodream.store/
+ubuntu@ip-172-31-2-73:/etc/letsencrypt/live/dodream.store$ ls
+README  cert.pem  chain.pem  fullchain.pem  privkey.pem
+
+ubuntu@ip-172-31-2-73:/etc/letsencrypt/live/dodream.store$ sudo chmod 644 /etc/letsencrypt/live/dodream.store/fullchain.pem
+ubuntu@ip-172-31-2-73:/etc/letsencrypt/live/dodream.store$ sudo chmod 644 /etc/letsencrypt/live/dodream.store/privkey.pem
+```
+
+- HTTPS 인증 위한 nginx.conf 수정
+
+```bash
+server {
+    # HTTP 요청이 들어오면 
+    listen 80;
+    server_name dodream.store www.dodream.store;
+    location / {
+        # 모든 요청을 HTTPS로 리디렉션 
+        return 301 https://$host$request_uri;
+    }
+}
+
+server {
+    # 443 포트에서 SSL(HTTPS) 요청을 처리
+    listen 443 ssl;
+    server_name dodream.store www.dodream.store;
+
+    # SSL 인증서 경로 설정
+    ssl_certificate /etc/ssl/certs/fullchain.pem;
+    ssl_certificate /etc/ssl/certs/privkey.pem;
+
+    # SSL 설정
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers on;
+    ssl_ciphers HIGH:!aNULL:!MD5;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    location / {
+        try_files $uri $ruri/ /index.html;
+    }
+}
+```
+
+
+
 - git init 선언 이후에 Back Repository에 커밋한 다음 푸시
 
 ![image](https://github.com/user-attachments/assets/1c9b24d6-2e36-4876-b775-157dc0ef674e)
