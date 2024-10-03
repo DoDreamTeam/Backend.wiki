@@ -246,6 +246,85 @@
 
 ## 10/3 (목)
 
+### 현재 진행 현황
+
+- 요구사항 명세서 90% 진행 완료
+- 디자인 90% 진행 완료
+- 기술 스택 정리 완료
+
+### 이번 주 내로 마무리 해야 할 것들
+
+- 기술 스택 작성 (Github Wiki)
+    - Front, Back 구분하여 작성
+    - 참고:
+        - [[https://github.com/boostcampwm-2022/web06-weview/wiki/🗂-기술-스택](https://github.com/boostcampwm-2022/web06-weview/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](https://github.com/boostcampwm-2022/web06-weview/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+- 이슈, PR 템플릿 생성
+    - 이슈: [https://github.com/boostcampwm-2022/web06-weview/wiki/Git-이슈-컨벤션](https://github.com/boostcampwm-2022/web06-weview/wiki/Git-%EC%9D%B4%EC%8A%88-%EC%BB%A8%EB%B2%A4%EC%85%98)
+    - PR: [https://github.com/boostcampwm-2022/web06-weview/wiki/Pull-Request-컨벤션](https://github.com/boostcampwm-2022/web06-weview/wiki/Pull-Request-%EC%BB%A8%EB%B2%A4%EC%85%98)
+- 유즈케이스 60% 이상 작성
+    - [[Draw.io](http://draw.io/)](http://Draw.io) 활용
+- Github Project 생성 및 Workflow 구성하기
+    - 백엔드 쪽 Workflow 오늘 구성할 예정
+- 인텔리제이 Backend 프로젝트 생성하여 Backend Repository에 커밋하기
+    - 작업하기에 앞서 이슈, PR 템플릿 미리 생성한 후에 진행
+- ERD Cloud에서 DoDream DB 정보 저장소 만들기
+    - https://www.erdcloud.com/d/GCgXbBq6JxGBgPGcm
+- 인텔리제이 매뉴얼 작성
+    - Windows 기준
+
+### 프로젝트 Step
+
+1. **프로젝트 기획서** : 프로젝트의 목표, 비전, 시장 조사, 주요 기능 등
+    1. 지금까지 우리가 참고했던 여러 자료들을 바탕으로 알짜 내용만 정리하여 기획안에 작성
+2. 요구사항 정의서 : 사용자, 이해관계자 등의 요구를 분석하여 구체적으로 정리
+    1. 참고자료:
+        1. https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95
+        2. https://brunch.co.kr/@toqha7822/15
+3. **요구사항 명세서** : 요구사항을 기능적 요구사항과 비기능적 요구사항으로 구분하여 상세히 명시
+    1. 90% 이상 완료
+4. 유스케이스 다이어그램 : 주요 기능에 대한 사용자의 상호작용을 다이어그램으로 시각화 (각 요구사항에 따른 시나리오 정의)
+    1. [Draw.io](http://draw.io/)
+5. 프로젝트 계획서 :
+    - 전체 프로젝트의 일정
+        - 9/30 ~ 11/12
+    - 리소스
+        - 참여 인원
+        - 사용하는 OS
+        - 기술스택
+            - Front
+            - Back
+    - **인력 배분 > 10/4 (금) 정하기**
+        - 담당 역할별로 구분
+    - 관리 계획
+        - Github에서 제공하는 Tool과 기능들을 활용하여 프로젝트 진행상황을 관리
+            - Github Wiki - 프로젝트 관련 블로그 운영
+            - Github Project - 프로젝트 관리
+            - Github Action - CI/CD
+    - WBS(Work Breakdown Structure) : 프로젝트 작업 단계별 순서 정리**
+        - Github Project 생성 후 칸반 생성 시 동기화된 리스트로 정리
+6. **화면 설계서** : 화면 UI 설계 및 화면 흐름 정의 (와이어프레임, 목업)
+    1. Figma 로 구현 완료
+7. DB 설계서 : 데이터베이스 구조 설계, 테이블 컬럼 및 관계 정의 (ERD)
+    1. ERD Cloud
+8. 시스템 아키텍처 다이어그램 : 시스템 구성 요소와 상호작용 다이어그램
+    1. 개발, CI/CD 구조도 구현
+9. API 명세서 : 백엔드 API의 상세한 스펙 정의
+    1. 처음에는 Notion에 작성
+    2. Postman Online Document로 구성
+10. 테스트 계획서 : 각 기능별 테스트 방법과 시나리오 정의
+    1. 각 기능별 테스트 일정 및 테스트 방법 + 시나리오 내용 작성
+        1. 단위 테스트?!
+        2. 통합 테스트?!
+
+### 내일까지 진행되어야 할 사항
+
+1. 프로젝트 Step 관련
+    1. **인력 배분 > 10/4 (금) 정하기**
+        - 담당 역할별로 구분
+    - ERD
+    - API 명세서
+2. backend, frontend 리포지토리에 기본 프로젝트 푸시
+
 
 
 ## 10/4 (금)
