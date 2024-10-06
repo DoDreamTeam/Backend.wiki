@@ -17,6 +17,10 @@ github issue 생성하기
 → feature/login 삭제
 ```
 
+## 코드 스타일
+
+[인텔리제이 코딩 컨벤션 설정](https://055055.tistory.com/97)
+
 ## 엔티티 작성 규칙
 
 - 생성자 주입 + 빌더 패턴
