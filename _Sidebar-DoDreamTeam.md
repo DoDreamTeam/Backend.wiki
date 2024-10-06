@@ -13,7 +13,7 @@
 - [[ER 다이어그램|ER-다이어그램]]
 - [[환경변수|환경변수]]
 
-## [[💻 개발 블로그|💻-개발-블로그]]
+## [💻 개발 블로그](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)
 
 <details>
 <summary>1주차 Tech Post</summary>
