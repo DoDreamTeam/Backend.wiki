@@ -46,7 +46,7 @@
 
 ### 작업 루틴
 
-- [[https://github.com/DoDreamTeam/Backend/wiki/💻-개발-블로그](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)
+- [https://github.com/DoDreamTeam/Backend/wiki/💻-개발-블로그](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)
 - 주차별로 프로젝트 진행 시 학습한 내용들은 개인 블로그 혹은 Github Wiki에 작성한다.
     - 개인 블로그 링크를 Github Wiki에 업로드 하는 형태로 작업해도 상관없다.
 - 이번 주부터 개인 회고록 작성
@@ -79,7 +79,7 @@
     1. 처음에는 Notion 에 작성
     2. Postman Online Document 로 구성
         1. Postman으로 API 문서 작성하기
-            1. [[https://velog.io/@ollie221/Postman으로-API-문서-작성하기](https://velog.io/@ollie221/Postman%EC%9C%BC%EB%A1%9C-API-%EB%AC%B8%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EA%B8%B0)](https://velog.io/@ollie221/Postman%EC%9C%BC%EB%A1%9C-API-%EB%AC%B8%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EA%B8%B0)
+            1. [https://velog.io/@ollie221/Postman으로-API-문서-작성하기](https://velog.io/@ollie221/Postman%EC%9C%BC%EB%A1%9C-API-%EB%AC%B8%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EA%B8%B0)
             2. https://kbs4674.tistory.com/180
     3. 작성 예시: https://cobinding.tistory.com/165
     4. 참고 양식
@@ -87,14 +87,14 @@
 
 1. **유즈케이스 작성**
     - [[Draw.io](http://draw.io/)](http://Draw.io) 활용
-    - [[유즈 케이스 작성하기](https://www.notion.so/2e73d2cb88664f8ea9245f4ef10168f8?pvs=21)](https://www.notion.so/2e73d2cb88664f8ea9245f4ef10168f8?pvs=21)
+    - [유즈 케이스 작성하기](https://www.notion.so/2e73d2cb88664f8ea9245f4ef10168f8?pvs=21]
 2. **ERD 설계서 작성 (DB 설계서)**
     1. ERD Cloud에서 DoDream DB 정보 저장소 만들기
         - https://www.erdcloud.com/d/GCgXbBq6JxGBgPGcm
 3. **요구사항 정의서 작성 ⇒ 하민성**
     1. 요구사항 명세서 참고하여 작성 마무리
     2. 각각의 요구사항 내용을 케이스 번호로 구분하여 작성 (ex. DODR-001. 로그인)
-    3. [[https://velog.io/@juyeon/요구사항-정의서-작성하는-법](https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)](https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
+    3. [https://velog.io/@juyeon/요구사항-정의서-작성하는-법](https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
     4. https://brunch.co.kr/@toqha7822/15
 4. **프로젝트 기획서 작성 (Word 파일 작성 완료해야 함)**
 5. **시스템 아키텍처 다이어그램 (CI/CD 구조도) ⇒ 하민성**
@@ -116,7 +116,7 @@
         - 참여 인원: 3명
         - OS : Windows 2명, MacOS 1명
         - 기술스택
-            - [[https://github.com/DoDreamTeam/Backend/wiki/🗂-기술-스택](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
+            - [https://github.com/DoDreamTeam/Backend/wiki/🗂-기술-스택](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%97%82-%EA%B8%B0%EC%88%A0-%EC%8A%A4%ED%83%9D)
     - 인력 배분 > 10/4 (금) 정하기
         - 담당 역할별로 구분
     - 관리 계획
@@ -145,13 +145,13 @@
     작성
 2. 요구사항 정의서 : 사용자, 이해관계자 등의 요구를 분석하여 구체적으로 정리
     1. 참고자료:
-        1. [[https://velog.io/@juyeon/요구사항-정의서-작성하는-법](https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)](https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
+        1. [https://velog.io/@juyeon/요구사항-정의서-작성하는-법](https://velog.io/@juyeon/%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD-%EC%A0%95%EC%9D%98%EC%84%9C-%EC%9E%91%EC%84%B1%ED%95%98%EB%8A%94-%EB%B2%95)
         2. https://brunch.co.kr/@toqha7822/15
 3. ~~요구사항 명세서 : 
 요구사항을 기능적 요구사항과 비기능적 요구사항으로 구분하여 상세히 명시~~
     1. ~~완료~~
 4. 유스케이스 다이어그램 : 주요 기능에 대한 사용자의 상호작용을 다이어그램으로 시각화 (각 요구사항에 따른 시나리오 정의)
-    1. [[https://app.diagrams.net/#G1PNjeCkW5pUnBa4mb3e-wUftCAGZqH0l2#{"pageId"%3A"RLRVev52Du8aNLpb2Tkz"}](https://app.diagrams.net/#G1PNjeCkW5pUnBa4mb3e-wUftCAGZqH0l2#%7B%22pageId%22%3A%22RLRVev52Du8aNLpb2Tkz%22%7D)](https://app.diagrams.net/#G1PNjeCkW5pUnBa4mb3e-wUftCAGZqH0l2#%7B%22pageId%22%3A%22RLRVev52Du8aNLpb2Tkz%22%7D)
+    1. [https://app.diagrams.net/#G1PNjeCkW5pUnBa4mb3e-wUftCAGZqH0l2#{"pageId"%3A"RLRVev52Du8aNLpb2Tkz"}](https://app.diagrams.net/#G1PNjeCkW5pUnBa4mb3e-wUftCAGZqH0l2#%7B%22pageId%22%3A%22RLRVev52Du8aNLpb2Tkz%22%7D)
     
     
 5. 프로젝트 계획서 : 거의 마무리 단계
