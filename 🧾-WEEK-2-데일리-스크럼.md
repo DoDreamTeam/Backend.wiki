@@ -86,7 +86,7 @@
     
 
 1. **유즈케이스 작성**
-    - [[Draw.io](http://draw.io/)](http://Draw.io) 활용
+    - [Draw.io](http://draw.io/) 활용
     - [유즈 케이스 작성하기](https://www.notion.so/2e73d2cb88664f8ea9245f4ef10168f8?pvs=21]
 2. **ERD 설계서 작성 (DB 설계서)**
     1. ERD Cloud에서 DoDream DB 정보 저장소 만들기
