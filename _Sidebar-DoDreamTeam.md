@@ -32,6 +32,7 @@
 <summary>2주차 Tech Post</summary>
 <div markdown="1">
 
+- [개발을 위한 UML 다이어그램 - 유즈케이스 다이어그램](https://daydream-sy.tistory.com/344)
 
 </div>
 </details>
