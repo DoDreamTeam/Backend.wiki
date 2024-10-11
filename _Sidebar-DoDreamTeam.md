@@ -33,6 +33,7 @@
 <div markdown="1">
 
 - [개발을 위한 UML 다이어그램 - 유즈케이스 다이어그램](https://daydream-sy.tistory.com/344)
+- [인텔리제이 플러그인 추천 (ultimate 버전)](https://daydream-sy.tistory.com/345)
 
 </div>
 </details>
