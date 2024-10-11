@@ -1,4 +1,6 @@
 
+![image](https://github.com/user-attachments/assets/2a91ff88-b492-4af5-9617-0735a4e5c0f4)
+
 
 ### 프로젝트 개요 및 빌드업
 
