@@ -10,7 +10,7 @@
 - `docs`: 문서 추가 및 수정
 - `refactor`: 코드 리팩토링
 - `style`: 주석, 프리티어 등 기능의 영향없이 코드의 모양새만 바뀌는 경우
-- `ci/cd`: CI 관련 변경
+- `ci/cd`: CI/CD 관련 변경
 - `perform` 성능 변화를 목적으로 코드 추가 및 수정
 
 ### Commit Title
