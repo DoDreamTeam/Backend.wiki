@@ -6,4 +6,4 @@
 
 ### [Pull Request 컨벤션 바로가기](https://github.com/DoDreamTeam/Backend/wiki/Pull-Request-Convention)
 
-### [브랜치 전략 바로가기](https://github.com/DoDreamTeam/Backend/wiki/Branch-%EC%A0%84%EB%9E%B5)
+### [Git 브랜치 전략 바로가기](https://github.com/DoDreamTeam/Backend/wiki/Git-Branch-%EC%A0%84%EB%9E%B5)
