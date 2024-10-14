@@ -12,9 +12,9 @@
 - `main` 브랜치로부터 `dev` 브랜치 분기.
 - dev의 하위(`feature`, `design` 등) 브랜치에서 기능개발 후 `dev` 브랜치에 `Pull Request` 작성.
   - 예를 들어 기능 구현이 있는 경우 `dev` 브랜치에서 `feature` 브랜치 분기.
-- `dev 브랜치 분기 후 → dev/분기 브랜치명/#이슈번호-작업명`
+- `dev 브랜치 분기 후 → dev/분기 브랜치명/#이슈번호`
 - PR 진행 후 Merge 되면 분기 브랜치는 자동 삭제 처리
 - 하위 브랜치와 커밋 메시지 양식 매칭 리스트
 
-![image](https://github.com/user-attachments/assets/df03998e-0243-47e9-8d40-0b4b8f003459)
+![image](https://github.com/user-attachments/assets/d2262063-23be-4f7e-a8d2-df41c9424397)
 
