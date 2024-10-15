@@ -21,7 +21,6 @@
         - front
 - backend project (박진국)
     - 백로그 작성
-    - 응원하기
 
 ### 이번 주 목표
 
@@ -50,6 +49,57 @@
 
 
 ## 10/15 (화)
+- 핵심 기능
+    - 소셜 로그인 구현 - 하민성, 박진국
+    - 캐싱 (Redis 활용) - 하민성
+        - [[https://hstory0208.tistory.com/entry/Spring-Redis-Redis-cache를-적용해-조회-성능-개선-방법](https://hstory0208.tistory.com/entry/Spring-Redis-Redis-cache%EB%A5%BC-%EC%A0%81%EC%9A%A9%ED%95%B4-%EC%A1%B0%ED%9A%8C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0-%EB%B0%A9%EB%B2%95)](https://hstory0208.tistory.com/entry/Spring-Redis-Redis-cache%EB%A5%BC-%EC%A0%81%EC%9A%A9%ED%95%B4-%EC%A1%B0%ED%9A%8C-%EC%84%B1%EB%8A%A5-%EA%B0%9C%EC%84%A0-%EB%B0%A9%EB%B2%95)
+    - 마이페이지 깃허브 잔디 - 박진국
+    - 페이지네이션 (Redis 활용)  - 정서연, 하민성, 박진국
+    - 일괄 삭제 (Spring Batch) - 하민성
+
+### 테스트 환경 세팅
+
+- 자기 PC에 backend, frontend 세팅
+    - clone repository
+    - local 환경 따로 생성 - 실제 개발은 여기서하고 완료되면 clone repository에 복사하는 방식으로 진행
+- test 코드 생성 팁 공유
+    - https://mangkyu.tistory.com/270
+- application.yml 분리 (추후 진행 예정)
+    - https://maiplesyrup.tistory.com/88
+
+### 내가 학습한 내용 위키에 작성
+
+- 오늘부터 내가 학습한 내용은 꼭 위키에 작성
+- 하루에 게시글 하나 작성을 목표
+
+### PR 내역 확인
+
+- 주말 혹은 평일 오후 6시 이후에 개발 후 PR 내역이 있는 경우 회의 시간 또는 주말 번개 미팅 때 확인
+
+### 개발 환경 세팅
+
+- DB 테스트 관련하여 해당 내용 참고
+    - ddl-auto: https://colabear754.tistory.com/136
+    - 지연로딩, 즉시로딩
+        - N + 1 문제 관련 내용 포함 (https://coding-ha-da.tistory.com/90)
+        - https://velog.io/@k_ms1998/JPA-%EC%A7%80%EC%97%B0-%EB%A1%9C%EB%94%A9fetchFetchType.LAZY
+
+- 참고할 스켈레톤 코드
+    - 실습 때 진행했던 rest_blog 프로젝트
+
+### 개발 순서
+
+- 도메인 설계 → 컨트롤러 → 리포지토리 → 서비스
+    - 각 계층별 테스트 코드 필요
+        - repository
+        - service
+        - controller
+        - config - 추후에 (이번 주말에 진행)
+        - batch - 추후에 (이번 주말에 진행)
+
+### 페이지네이션
+
+- 이번 주중으로 페이지네이션 테스트
 
 
 ## 10/16 (수)
