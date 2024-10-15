@@ -43,6 +43,8 @@
 <summary>3주차 Tech Post</summary>
 <div markdown="1">
 
+- [지연로딩 vs 즉시로딩](https://codesche.oopy.io/120de3f7-e3a8-80bd-88bb-cfe61f28e0fe)
+
 </div>
 </details>
 
