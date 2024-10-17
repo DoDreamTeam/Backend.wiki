@@ -20,6 +20,8 @@
 -- PR 시 다음과 같이 작성 
 fix: #123
 
+Closed #123
+
 # Pull Request 체크리스트
 
 ## TODO
