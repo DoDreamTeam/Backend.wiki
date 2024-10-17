@@ -46,6 +46,7 @@
 - [지연로딩 vs 즉시로딩](https://codesche.oopy.io/120de3f7-e3a8-80bd-88bb-cfe61f28e0fe)
 - [application.yml 분기](https://codesche.oopy.io/120de3f7-e3a8-80b0-ae39-c2341f318344)
 - [React - CRA에서 Vite로 마이그레이션하기](https://daydream-sy.tistory.com/348)
+- [[Spring Boot] H2 Database를 사용하여 테스트 코드 작성하기](https://daydream-sy.tistory.com/349)
 
 </div>
 </details>
