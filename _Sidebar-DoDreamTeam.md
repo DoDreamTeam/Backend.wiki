@@ -47,6 +47,7 @@
 - [application.yml 분기](https://codesche.oopy.io/120de3f7-e3a8-80b0-ae39-c2341f318344)
 - [React - CRA에서 Vite로 마이그레이션하기](https://daydream-sy.tistory.com/348)
 - [[Spring Boot] H2 Database를 사용하여 테스트 코드 작성하기](https://daydream-sy.tistory.com/349)
+- [Jwt 토큰의 활용 및 특징](https://codesche.oopy.io/3a06bca2-e422-48dd-855d-7bf4c8bea28a)
 
 </div>
 </details>
