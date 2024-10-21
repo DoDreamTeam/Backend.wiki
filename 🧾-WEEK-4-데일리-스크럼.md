@@ -4,6 +4,8 @@
 
 
 ## 10/21 (월)
+![image](https://github.com/user-attachments/assets/d78f2230-ef5e-4163-8430-ff9764f4ce60)
+
 
 
 ## 10/22 (화)
