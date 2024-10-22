@@ -7,8 +7,25 @@
 ![image](https://github.com/user-attachments/assets/d78f2230-ef5e-4163-8430-ff9764f4ce60)
 
 
-
 ## 10/22 (화)
+
+### 확인사항
+
+- git pull (프로젝트 최신화)
+- PR 확인
+- 페이지네이션 테스트
+    - 스터디 파트에서 잘 되는지 확인 후 다른 파트에 일괄적으로 적용
+- API 명세서 - 구현 여부
+- CRUD 기능 구현한 이후에는 테스트 코드 작성
+    - repository
+    - service
+- 우선적으로 기능 구현 완료한 이후에 성능 개선 및 리팩토링 진행
+    - 기능 개선
+        - [https://www.notion.so/quiettcoding/126de3f7e3a880f1a500f0277172e9e5](https://www.notion.so/126de3f7e3a880f1a500f0277172e9e5?pvs=21)
+
+### 문제집 북마크
+
+- 마이페이지와 겹치는 부분을 BookController에 옮김
 
 
 ## 10/23 (수)
