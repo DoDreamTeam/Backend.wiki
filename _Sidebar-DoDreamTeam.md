@@ -59,6 +59,7 @@
 <div markdown="1">
 
 - [@RestControllerAdivce 적용해서 Spring 전역 예외처리하기](https://daydream-sy.tistory.com/352)
+- [[Error] Name for argument of type, @PathVariable name 생략 에러](https://daydream-sy.tistory.com/353)
 
 </div>
 </details>
