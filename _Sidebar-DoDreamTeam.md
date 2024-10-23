@@ -61,6 +61,7 @@
 - [@RestControllerAdivce 적용해서 Spring 전역 예외처리하기](https://daydream-sy.tistory.com/352)
 - [[Error] Name for argument of type, @PathVariable name 생략 에러](https://daydream-sy.tistory.com/353)
 - [[Spring Boot] 북마크 생성/삭제 토글 형식으로 구현하기](https://daydream-sy.tistory.com/354)
+- [[Error] Unsatisfied dependency expressed through constructor parameter 0 에러](https://daydream-sy.tistory.com/355)
 
 </div>
 </details>
