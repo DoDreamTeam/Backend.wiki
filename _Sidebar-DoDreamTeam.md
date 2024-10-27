@@ -62,6 +62,8 @@
 - [[Error] Name for argument of type, @PathVariable name 생략 에러](https://daydream-sy.tistory.com/353)
 - [[Spring Boot] 북마크 생성/삭제 토글 형식으로 구현하기](https://daydream-sy.tistory.com/354)
 - [[Error] Unsatisfied dependency expressed through constructor parameter 0 에러](https://daydream-sy.tistory.com/355)
+- [스프링 3.3에서 추가된 ‘pageSerializationMode = VIA_DTO’](https://codesche.oopy.io/12cde3f7-e3a8-8097-8f2c-db992086ace8)
+- [For queries with named parameters 에러](https://codesche.oopy.io/12cde3f7-e3a8-8078-95ac-ff4a714b700f)
 
 </div>
 </details>
