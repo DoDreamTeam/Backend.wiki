@@ -72,6 +72,7 @@
 <summary>5주차 Tech Post</summary>
 <div markdown="1">
 
+- [JPA Cascade 알아보기](https://daydream-sy.tistory.com/358)
 
 </div>
 </details>
