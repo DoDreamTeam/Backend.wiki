@@ -73,6 +73,7 @@
 <div markdown="1">
 
 - [JPA Cascade 알아보기](https://daydream-sy.tistory.com/358)
+- [[Redis] Window 환경에서 Redis 설치하기](https://daydream-sy.tistory.com/360)
 
 </div>
 </details>
