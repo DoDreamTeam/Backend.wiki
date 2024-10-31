@@ -74,6 +74,7 @@
 
 - [JPA Cascade 알아보기](https://daydream-sy.tistory.com/358)
 - [[Redis] Window 환경에서 Redis 설치하기](https://daydream-sy.tistory.com/360)
+- [[React] useContext 사용해서 전역에서 유저 정보 가져오기](https://daydream-sy.tistory.com/361)
 
 </div>
 </details>
