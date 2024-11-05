@@ -9,7 +9,8 @@
 
 - 프론트 연동 완료 + CI/CD 구성
 
-![image](https://github.com/user-attachments/assets/e0357232-aba8-49eb-8e87-01246cdda6f0)
+![image](https://github.com/user-attachments/assets/8df7ca16-1c73-482f-a687-0dbd85eb0147)
+
 
 ### 남은 시간
 
