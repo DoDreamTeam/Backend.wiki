@@ -83,6 +83,8 @@
 <summary>6주차 Tech Post</summary>
 <div markdown="1">
 
+- [레디스 캐싱을 사용하는 이유](https://www.notion.so/quiettcoding/Cache-125de3f7e3a880bbafc4d2239848ee76)
+
 </div>
 </details>
 
