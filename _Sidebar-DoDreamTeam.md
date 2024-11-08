@@ -84,6 +84,8 @@
 <div markdown="1">
 
 - [레디스 캐싱을 사용하는 이유](https://codesche.oopy.io/125de3f7-e3a8-80bb-afc4-d2239848ee76)
+- [Redis란 무엇인가?](https://daydream-sy.tistory.com/363)
+- [[React] 도메인 이동 막기 (Protected Route)](https://daydream-sy.tistory.com/364)
 
 </div>
 </details>
