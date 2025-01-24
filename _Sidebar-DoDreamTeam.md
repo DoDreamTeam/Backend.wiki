@@ -9,7 +9,7 @@
 
 ## 💾 개발 기록
 
-- [API 스펙](https://www.notion.so/quiettcoding/API-7c7ec9d9312d40d4bcbb8e3e83ae17a3)
+- [API 스펙]
 - [[ER 다이어그램|ER-다이어그램]]
 - [[환경변수|환경변수]]
 
