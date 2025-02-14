@@ -9,7 +9,7 @@
 
 ## 💾 개발 기록
 
-- [API 스펙](https://github.com/DoDreamTeam/Backend/wiki)
+- [API 스펙](https://quiettcoding.notion.site/API-7c7ec9d9312d40d4bcbb8e3e83ae17a3)
 - [[ER 다이어그램|ER-다이어그램]]
 - [[환경변수|환경변수]]
 
