@@ -12,3 +12,17 @@
 | 정서연 | 팀장, 프론트 총괄
 | 하민성 | 팀원, 백엔드 총괄 + CI/CD 구축, PM
 | 박진국 | 팀원, 프론트 백엔드 지원
+
+### 개발에 필요한 정보 취합
+1. 기획 단계에서 개발에 필요한 여러 정보들을 취합
+2. 요구사항 명세서를 통해 개발에 필요한 기능들을 정리
+
+</br>
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/2544912a-af13-490c-89de-78a1d7c0f35b" />
+</br>
+
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/02ed8cda-7127-46d7-b389-cadf9b586b34" />
+</br>
+
+
