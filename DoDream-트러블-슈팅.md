@@ -59,6 +59,6 @@
 |:---:|:---:| 
 |<img width="600" alt="image" src="https://github.com/user-attachments/assets/409d7e52-39f9-44a9-9b4d-13bd004b3485" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/7e7b3b64-934c-44b2-8580-b072aef4888a" />|
 - SSE(Server-Sent-Event)는 지속 연결이 되어 있어야 하는데, Nginx에서 백엔드 WAS로 요청을 보낼 때 HTTP/1.0 을 사용하고 Connection: close 헤더를 보내주기 때문에 SSE가 제대로 동작하지 않는 이슈가 발생하였습니다.
-- proxy_set_header Connection 을 'keep-alive' 로 설정하였으며 추가적으로 proxy_http_version을 1.1로 설정하였습니다(해결 내용 1).
+- proxy_set_header Connection 을 'keep-alive' 로 설정하였으며 추가적으로 proxy_http_version을 1.1로 설정하였습니다.
 - JPA에서 open-in-view 속성을 true로 설정하면 HTTP Connection이 열려 있는 동안 DB Connection도 같이 열려있기 때문에 이 경우 클라이언트가 SSE 연결 요청을 하는 순간 DB 커넥션이 고갈될 수 있기에 open-in-view를 false로 설정하여 사전에 발생할 수 있는 이슈 가능성을 차단하였습니다.
 
