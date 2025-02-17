@@ -1,5 +1,5 @@
 
-## 1. For queries With
+## 1. For queries with named parameters 에러
 |에러 내용|해결|
 |:---:|:---:|
 |<img width="600" alt="image" src="https://github.com/user-attachments/assets/9426beca-7f54-43a8-b09c-7716b9f7ca4b" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/888c1c66-f489-483b-a386-e8fd7b5e2d48" />|
@@ -25,7 +25,33 @@
 
 <br/>
 
-## 3. 페이지네이션 이슈
+## 3. Unsatisfied dependency expressed through constructor parameter 0 에러
+### 이슈 내용
+|에러 메세지|
+|:---:|
+|<img width="600" alt="image" src="https://github.com/user-attachments/assets/4890febc-231f-453b-88c4-0316aa23ff88b" />|
+- 문제집 댓글 조회 기능을 구현하던 중에 다음과 같은 에러가 발생하였습니다.
+
+<br/>
+
+### 코드 상황
+|BookCommentLikeRepository|BookCommentLike entity|
+|:---:|:---:|
+|<img width="600" alt="image" src="https://github.com/user-attachments/assets/3eddf705-2fcc-4728-86fb-4dbe0cb272ea" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/9d0b126c-3efc-4479-b952-695380712cda" />|
+
+- commentId라고 정의되어 있는 것을 보지 못하고 bookCommentId라고 작성한 부분을 확인하였습니다.
+
+<br/>
+
+### 수정된 코드
+|BookCommentLikeRepository|
+|:---:|
+|<img width="600" alt="image" src="https://github.com/user-attachments/assets/e7a50bd7-853d-4fa5-91be-fcb3a2739600" />|
+- repository를 수정하고 나니 정상적으로 기능이 동작됨을 확인하였습니다.
+
+<br/>
+
+## 4. 페이지네이션 이슈
 ### 이슈 내용
 ![image](https://github.com/user-attachments/assets/5fdd8a1b-ac2f-4b9a-88f5-8a5ae826131f)
 ![image](https://github.com/user-attachments/assets/00866f2e-8799-458e-b96f-da1771814ea3)
@@ -39,7 +65,7 @@
 
 <br/>
 
-## 4. 레디스 + 페이지네이션 이슈
+## 5. 레디스 + 페이지네이션 이슈
 ### 이슈 내용
 ![image](https://github.com/user-attachments/assets/8083a051-3499-4ee1-895f-33f7bd1b77d4)
 
@@ -54,7 +80,7 @@
 
 <br/>
 
-## 5. SSE 통신 에러
+## 6. SSE 통신 에러
 |해결 내용 1|해결 내용 2|
 |:---:|:---:| 
 |<img width="600" alt="image" src="https://github.com/user-attachments/assets/409d7e52-39f9-44a9-9b4d-13bd004b3485" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/7e7b3b64-934c-44b2-8580-b072aef4888a" />|
