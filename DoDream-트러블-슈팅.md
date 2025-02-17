@@ -7,6 +7,8 @@
 - 에러의 내용을 찾아보니 java 8버전 이상에서는 jpql 사용시에 파라미터에 스프링 데이터가 제공하는 @Param을 명시해야 된다는 내용이었습니다.
 - 작성한 JPQL 구문의 파라미터 부분에 Spring에서 제공하는 @Param 어노테이션을 붙여서 해결하였습니다.
 
+<br/>
+
 ## 2. 직렬화/역직렬화 이슈
 ### 이슈 메세지
 ![image](https://github.com/user-attachments/assets/eee9e067-a6be-4221-9cc5-f4e9d188cb46)
