@@ -10,7 +10,7 @@
 <br/>
 
 ## 2. 직렬화/역직렬화 이슈
-### 이슈 메세지
+### 이슈 내용
 ![image](https://github.com/user-attachments/assets/eee9e067-a6be-4221-9cc5-f4e9d188cb46)
 
 <br/>
