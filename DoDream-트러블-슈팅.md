@@ -74,8 +74,7 @@
 |<img width="600" alt="image" src="https://github.com/user-attachments/assets/6cf2a088-fa97-4fae-b6c6-ad70e9e5d7c7" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/ed542803-c993-4122-94e6-512bd68da63c" />|
 - Redis 캐싱하는 과정에서 JSON 역직렬화 에러가 발생하였는데 PageImpl 클래스에 기본 생성자가 없어서 객체 등의 데이터를 JSON으로 처리해주는 Jackson 라이브러리가 역직렬화하지 못해 에러가 발생하였습니다.
   - Redis의 Page 객체를 캐싱할 때 PageImpl 클래스가 역직렬화 되지 않았습니다.
-- 커스텀 Page 클래스 CustomPageImpl을 만들어 JSON 역직렬화가 가능하도록 작성하였습니다.
-  - 해결 내용 1 참고
+- 커스텀 Page 클래스 CustomPageImpl을 만들어 JSON 역직렬화가 가능하도록 작성하였습니다(해결 내용 1).
   - 참고링크: https://kimdozzi.tistory.com/291
 
 <br/>
