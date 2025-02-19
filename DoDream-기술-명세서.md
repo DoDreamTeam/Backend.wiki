@@ -1,10 +1,10 @@
-# DoDream 주요 기능에 대한 기술 소개
+# DoDream 주요 기능에 대한 코드 정리
 
 ## 📌 Login
 
 ### ✔️ 소셜 로그인
-- Google, Kakao, Naver 소셜 로그인을 할 수 있도록 구현하였습니다.
-- 로그인 성공 시 accessToken, refreshToken이 생성되며 및 메인 페이지로 이동합니다.
+- Google, Kakao, Naver 소셜 로그인을 할 수 있도록 구현
+- 로그인 성공 시 accessToken, refreshToken이 생성되며 및 메인 페이지로 이동
 
 ### 💻 code
 <details>
