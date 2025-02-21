@@ -87,3 +87,21 @@
 - proxy_set_header Connection 을 'keep-alive' 로 설정하였으며 추가적으로 proxy_http_version을 1.1로 설정하였습니다.
 - JPA에서 open-in-view 속성을 true로 설정하면 HTTP Connection이 열려 있는 동안 DB Connection도 같이 열려있기 때문에 이 경우 클라이언트가 SSE 연결 요청을 하는 순간 DB 커넥션이 고갈될 수 있기에 open-in-view를 false로 설정하여 사전에 발생할 수 있는 이슈 가능성을 차단하였습니다.
 
+
+<br/>
+
+## 7. 알림 메세지 오류
+|문제 내용 1|문제 내용 2|
+|:---:|:---:| 
+|<img width="600" alt="image" src="https://github.com/user-attachments/assets/dab657ce-e173-45f7-af64-dbfb63fd72f9" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/5321275a-d635-4837-91d3-bdc0e0b88ae5" />|
+- 배포를 한 이후에 알림 메세지가 제대로 확인되지 않는 이슈를 확인하였습니다.
+  - "com.dodream.book.entity..." 내용 확인
+- 확인해보니 데이터가 객체 형식이어서 메세지 내용이 제대로 확인되지 않는 이슈였습니다.
+
+|해결 내용 1|해결 내용 2|
+|:---:|:---:| 
+|<img width="600" alt="image" src="https://github.com/user-attachments/assets/2abd71e9-f840-45ff-9f50-766c2a56d063" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/b778bcb0-abbd-492d-b64a-1685d97a6b60" />|
+- 객체 형식으로 나오지 않도록 코드를 수정하였습니다.
+  - studyAnswer.getUserAnswer().getQuestion().getQuestion()
+- question 필드 값만 반환하도록 코드를 수정하였습니다.
+
