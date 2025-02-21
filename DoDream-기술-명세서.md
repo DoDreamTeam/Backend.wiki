@@ -5891,7 +5891,7 @@ public class NotificationService {
 
 ### ⚠️ 예외 처리
 - 예외가 발생할 때 나타나는 메세지, 에러코드의 역할 책임을 분리하여 코드를 구성
-- [자세한 설명](https://github.com/DoDreamTeam/Backend/wiki/%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0-%26-%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%8B%9C%EB%8F%84/_edit#-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
+- [자세한 설명](https://github.com/DoDreamTeam/Backend/wiki/%ED%95%B5%EC%8B%AC-%EA%B8%B0%EC%88%A0-&-%EA%B8%B0%EC%88%A0%EC%A0%81-%EC%8B%9C%EB%8F%84#-%EC%98%88%EC%99%B8-%EC%B2%98%EB%A6%AC)
 
 ### 💻 code
 
