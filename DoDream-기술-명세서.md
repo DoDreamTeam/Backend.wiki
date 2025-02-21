@@ -6131,7 +6131,13 @@ public class ErrorResponse {
 <br/>
 
 ### 🧪 테스트 코드
+- 각 기능들의 동작 여부를 확인하기 위해 테스트 코드를 작성하였습니다. 
+- Given-When-Then 패턴을 활용하여 테스트 코드를 작성하였습니다.
+- @DataJpaTest를 활용하여 JPA 기능만 로드하여 테스트를 진행하였습니다.
+- 테스트 성공 상황 이외의 예외 상황을 고려한 테스트 코드를 작성하였습니다.
+- when(), verify()를 사용하여 메소드 호출 여부를 검증하였습니다.
 
+<br/>
 
 **💻 Book Test code**
 <details>
