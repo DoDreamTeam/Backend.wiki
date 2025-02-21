@@ -1,3 +1,42 @@
 
-## 프로젝트 진행 후 느낀 점
-1. 
+## 😃 프로젝트 진행 후 느낀 점
+- 애자일스러운 프로젝트 경험을 위해 Github Project를 활용하여 프로젝트를 진행했던 부분이 상당히 도움이 되었다.
+  - [DoDream Github Project](https://github.com/orgs/DoDreamTeam/projects/8)
+  - 주차별 팀 회고록, 개인별 회고록, 데일리 스크럼, 주간 스프린트를 작성하여 각자의 업무 진행상황 및 프로젝트 진행상황을 파악할 수 있었습니다.
+- Github Wiki를 적극 활용하여 프로젝트에 대한 세부 정보를 관리함으로써 배움과 개발의 비중을 적절하게 조정할 수 있는 점이 좋았습니다.
+  - [팀 위키](https://github.com/DoDreamTeam/Backend/wiki)
+- 협업 룰을 만들어 프로젝트를 진행함으로써 프로젝트 진행의 일관성을 유지할 수 있는 점이 좋았습니다.
+  - [협업 룰](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%93%9C-%ED%98%91%EC%97%85-%EA%B0%80%EC%9D%B4%EB%93%9C)
+- 이번 프로젝트를 통해 기획, 설계, 개발, 테스트, 배포 등 프로젝트의 전반적인 흐름을 파악할 수 있어서 좋았습니다.
+- 테스트 코드 작성 시 @DisplayName의 내용을 좀 더 상세하게 작성하지 못한 부분이 아쉬웠습니다.
+  - "공지사항 내용 업데이트" -> "스터디 파트의 공지사항 내용에 대한 업데이트 확인 과정입니다."
+<details>
+<summary> NoticeServiceTest.java </summary>
+
+``` java
+    // @DisplayName("공지사항 내용 업데이트")
+    @DisplayName("스터디 파트의 공지사항 내용에 대한 업데이트 확인 과정입니다.")
+    @Test
+    public void testUpdateNotice() {
+        // given (사전 준비)
+        UpdateNoticeRequest request = new UpdateNoticeRequest();
+        request.setContent("공지사항 업데이트");
+        request.setDeleted(false);
+
+        // when (테스트 진행할 행위)
+        when(noticeRepository.findById(notice.getId())).thenReturn(Optional.of(notice));
+        when(studyMemberRepository.findRoleByStudyIdAndUserId(study.getId(), user.getId())).thenReturn(Optional.of(RoleEnum.ROLE_LEADER));
+
+        UpdateNoticeResponse response = noticeService.updateNotice(notice.getId(), request, user);
+
+        // then (행위에 대한 결과 검증)
+        assertThat(response.getContent()).isEqualTo("공지사항 업데이트");
+        verify(noticeRepository, times(1)).findById(notice.getId());
+    }
+```
+</details>
+
+- 문제 답변할 때 답변 내용에 소스 코드까지 작성할 수 있도록 구현을 하지 못한 부분이 아쉬웠습니다.
+- 문제집의 문제 형태를 객관식, 주관식 문제 형태로 구현을 하지 못한 부분이 아쉬웠습니다.
+
+
