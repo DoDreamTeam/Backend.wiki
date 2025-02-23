@@ -855,3 +855,9 @@ jobs:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }} # required
         if: always() # Pick up events even if the job fails or is canceled.
 ```
+
+### Slack 알림
+![image](https://github.com/user-attachments/assets/11e3c4fd-1466-49d8-bda3-ff863b1f4850)
+
+- 배포 후 성공 여부 확인을 위해 Slack Webhook을 활용하여 알림 기능을 구현
+- 프론트앤드 / 백엔드 프로젝트 배포 시 특정 Slack 채널을 통해 배포 결과 확인 가능
