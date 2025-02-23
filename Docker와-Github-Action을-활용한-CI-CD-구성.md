@@ -233,33 +233,50 @@ Resolving deltas: 100% (10/10), done.
 
 ### front-workflow.yml 생성
 
-```bash
+```yaml
 name: FRONT-WORKFLOW
-on: 
+on:
   push:
-    branches: [ "main" ]
+    branches: [ "dev" ]
 jobs:
   front-job:
     runs-on: ubuntu-latest
     steps:
       - name: SSH
         uses: appleboy/ssh-action@master
-        with: 
+        with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
-          key: $ {{ secrets.KEY }}
+          key: ${{ secrets.KEY }}
           script: |
             set -e
-            cd front-hms
-            echo -e "REACT_APP_REST_SERVER=${{ secrets.REST_SERVER }}" >> env
-            echo -e "REACT_APP_GOOGLE_ID=${{ secrets.GOOGLE_ID }}" >> env
-            echo -e "REACT_APP_GOOGLE_REDIRECT_URI={{ secrets.GOOGLE_REDIRECT_URI }}" >> env
-            echo -e "REACT_APP_KAKAO_ID={{ secrets.KAKAO_ID }}" >> env
-            echo -e "REACT_APP_KAKAO_REDIRECT_URI={{ secrets.KAKAO_REDIRECT_URI }}" >> env
-
-            git_output=$(sudo git pull origin main 2>&1)
-
+            cd /home/ubuntu/Frontend
+            
+            echo "SSH 접속"
+            echo "환경 설정 파일 생성"
+            echo -e "VITE_REST_SERVER=${{ secrets.REST_SERVER }}" >> .env
+            echo -e "VITE_GOOGLE_ID=${{ secrets.GOOGLE_ID }}" >> .env
+            echo -e "VITE_GOOGLE_REDIRECT_URI=${{ secrets.GOOGLE_REDIRECT_URI }}" >> .env
+            echo -e "VITE_KAKAO_ID=${{ secrets.KAKAO_ID }}" >> .env
+            echo -e "VITE_KAKAO_REDIRECT_URI=${{ secrets.KAKAO_REDIRECT_URI }}" >> .env
+            echo -e "VITE_NAVER_ID=${{ secrets.NAVER_ID }}" >> .env
+            echo -e "VITE_NAVER_REDIRECT_URI=${{ secrets.NAVER_REDIRECT_URI }}" >> .env
+            echo "Checking Git repository..."
+            git_output=$(sudo git pull origin dev 2>&1) || { echo "Git pull failed"; echo "$git_output"; exit 1; }
+            echo "$git_output"
+            
             docker compose up -d --build
+      - name: slack-notification
+        uses: 8398a7/action-slack@v3
+        with:
+          status: ${{ job.status }}
+          author_name: ${{ steps.get_author_name.outputs.author_name }}
+          fields: repo,commit,message,author # action,eventName,ref,workflow,job,took 추가할 수 있음
+          mention: here
+          if_mention: failure,cancelled
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }} # required
+        if: always() # Pick up events even if the job fails or is canceled.
 ```
 
 ### Setting 메뉴에서 Secrets and variables > Actions 클릭하여 “New repository secret” 클릭
@@ -588,109 +605,6 @@ Resolving deltas: 100% (10/10), done.
 
 - Front와 동일하게 Action 들어가서 back-workflow.yml 파일 작성
 
-```bash
-name: BACK-WORKFLOW
-on:
-  push:
-    branches: [ "main" ]
-jobs:
-  back-job:
-    runs-on: ubuntu-latest
-    steps: 
-      - name: SSH
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.KEY }}
-          script: |
-            set -e
-            cd back
-            mkdir -p src/main/resources
-            cat <<EOF > src/main/resources/application.yml
-            spring:
-              application:
-                  name: rest_blog
-              jpa:
-                  generate-ddl: true
-                  show-sql: true
-                  open-in-view: false
-              sql:
-                  init:
-                      mode: never
-              upload:
-                  location: /home/image
-              servlet:
-                multipart:
-                  max-file-size: 100MB
-                  max-request-size: 100MB
-            jwt:
-                issuer: ${{ secrets.USERNAME}}
-                secret_key: ${{ secrets.JWT_KEY }}
-                access_duration: 5000         # 1800000    # 30분 (30 * 60 * 1000)
-                refresh_duration: 8640000     # 24시간 (24 * 60 * 60 * 1000)
-            
-            oauth2:
-                clients:
-                    google:
-                        client-id: ${{ secrets.GOOGLE_ID }}
-                        client-secret: ${{ secrets.GOOGLE_KEY }}
-                        redirect-uri: ${{ secrets.GOOGLE_REDIRECT_URI }}
-                        token-uri: https://oauth2.googleapis.com/token
-                        user-info-request-uri: https://www.googleapis.com/oauth2/v3/userinfo
-                    kakao:
-                        client-id: ${{ secrets.KAKAO_ID }}
-                        client-secret: ${{ secrets.KAKAO_KEY }}
-                        redirect-uri: ${{ secrets.KAKAO_REDIRECT_URI }}
-                        token-uri: https://kauth.kakao.com/oauth/token
-                        user-info-request-uri: https://kapi.kakao.com/v2/user/me 
-            EOF
-
-            echo -e "MYSQL_USER=${{ secrets.MYSQL_USER }}" >> .env
-            echo -e "MYSQL_PASSWORD=${{ secrets.MYSQL_PASSWORD }}" >> .env
-            echo -e "MYSQL_DATABASE=${{ secrets.MYSQL_DATABASE }}" >> .env
-            echo -e "TZ=${{ secrets.TZ }}" >> .env
-            echo -e "SPRING_DATASOURCE_URL=${{ secrets.SPRING_DATASOURCE_URL }}" >> .env
-            echo -e "SPRING_DATASOURCE_USERNAME=${{ secrets.SPRING_DATASOURCE_USERNAME }}" >> .env
-
-            git_output=$(sudo git pull origin main 2>&1)
-
-            docker compose up -d --build
-          
-```
-
-### Setting 메뉴에서 Secrets and variables > Actions 클릭하여 “New repository secret” 클릭
-
-- 각각의 환경변수에 매칭되는 비밀값 넣어주기
-
-![image](https://github.com/user-attachments/assets/232859fe-c35b-4af6-8c24-0c804bbd34f6)
-
-
-- 환경변수
-
-```bash
-
-HOST=
-USERNAME=
-KEY=my-blog
-JWT_KEY=
-REST_SERVER="입력"
-GOOGLE_ID=
-GOOGLE_KEY=
-GOOGLE_REDIRECT_URI=
-KAKAO_ID=  // 앱 키 - REST API 키
-KAKAO_KEY=  // 보안 메뉴
-KAKAO_REDIRECT_URI=
-
-MYSQL_USER=
-MYSQL_PASSWORD=
-MYSQL_DATABASE=
-TZ=
-SPRING_DATASOURCE_URL=
-SPRING_DATASOURCE_USERNAME=
-```
-
-- 최종적으로 작성된 Github Actions Backend workflow.yaml
 ```yaml
 name: BACK-WORKFLOW
 on:
@@ -809,54 +723,38 @@ jobs:
         if: always() # Pick up events even if the job fails or is canceled.
 ```
 
-- 최종적으로 작성된 Github Action Frontend workflow.yaml
-```yaml
-name: FRONT-WORKFLOW
-on:
-  push:
-    branches: [ "dev" ]
-jobs:
-  front-job:
-    runs-on: ubuntu-latest
-    steps:
-      - name: SSH
-        uses: appleboy/ssh-action@master
-        with:
-          host: ${{ secrets.HOST }}
-          username: ${{ secrets.USERNAME }}
-          key: ${{ secrets.KEY }}
-          script: |
-            set -e
-            cd /home/ubuntu/Frontend
-            
-            echo "SSH 접속"
-            echo "환경 설정 파일 생성"
-            echo -e "VITE_REST_SERVER=${{ secrets.REST_SERVER }}" >> .env
-            echo -e "VITE_GOOGLE_ID=${{ secrets.GOOGLE_ID }}" >> .env
-            echo -e "VITE_GOOGLE_REDIRECT_URI=${{ secrets.GOOGLE_REDIRECT_URI }}" >> .env
-            echo -e "VITE_KAKAO_ID=${{ secrets.KAKAO_ID }}" >> .env
-            echo -e "VITE_KAKAO_REDIRECT_URI=${{ secrets.KAKAO_REDIRECT_URI }}" >> .env
-            echo -e "VITE_NAVER_ID=${{ secrets.NAVER_ID }}" >> .env
-            echo -e "VITE_NAVER_REDIRECT_URI=${{ secrets.NAVER_REDIRECT_URI }}" >> .env
-            echo "Checking Git repository..."
-            git_output=$(sudo git pull origin dev 2>&1) || { echo "Git pull failed"; echo "$git_output"; exit 1; }
-            echo "$git_output"
-            
-            docker compose up -d --build
-      - name: slack-notification
-        uses: 8398a7/action-slack@v3
-        with:
-          status: ${{ job.status }}
-          author_name: ${{ steps.get_author_name.outputs.author_name }}
-          fields: repo,commit,message,author # action,eventName,ref,workflow,job,took 추가할 수 있음
-          mention: here
-          if_mention: failure,cancelled
-        env:
-          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }} # required
-        if: always() # Pick up events even if the job fails or is canceled.
+### Setting 메뉴에서 Secrets and variables > Actions 클릭하여 “New repository secret” 클릭
+
+- 각각의 환경변수에 매칭되는 비밀값 넣어주기
+
+![image](https://github.com/user-attachments/assets/232859fe-c35b-4af6-8c24-0c804bbd34f6)
+
+
+- 환경변수
+
+```bash
+
+HOST=
+USERNAME=
+KEY=my-blog
+JWT_KEY=
+REST_SERVER="입력"
+GOOGLE_ID=
+GOOGLE_KEY=
+GOOGLE_REDIRECT_URI=
+KAKAO_ID=  // 앱 키 - REST API 키
+KAKAO_KEY=  // 보안 메뉴
+KAKAO_REDIRECT_URI=
+
+MYSQL_USER=
+MYSQL_PASSWORD=
+MYSQL_DATABASE=
+TZ=
+SPRING_DATASOURCE_URL=
+SPRING_DATASOURCE_USERNAME=
 ```
 
-### Slack 알림
+## Slack 알림
 ![image](https://github.com/user-attachments/assets/11e3c4fd-1466-49d8-bda3-ff863b1f4850)
 
 - 배포 후 성공 여부 확인을 위해 Slack Webhook을 활용하여 알림 기능을 구현
