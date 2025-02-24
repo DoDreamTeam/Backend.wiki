@@ -10,7 +10,7 @@
 ## 💾 개발 기록
 
 - [API 스펙](https://quiettcoding.notion.site/API-7c7ec9d9312d40d4bcbb8e3e83ae17a3)
-- [ER 다이어그램](https://github.com/DoDreamTeam/Backend/wiki/ERD-%EC%A0%95%EB%B3%B4)
+- [ERD 정보](https://github.com/DoDreamTeam/Backend/wiki/ERD-%EC%A0%95%EB%B3%B4)
 - [[환경변수|환경변수]]
 
 ## [💻 개발 블로그](https://github.com/DoDreamTeam/Backend/wiki/%F0%9F%92%BB-%EA%B0%9C%EB%B0%9C-%EB%B8%94%EB%A1%9C%EA%B7%B8)
