@@ -1,8 +1,8 @@
 
 ## ERD
-|ERD|ERD(Include Spring Batch Table)|
-|:---:|:---:|
-|<img width="600" alt="image" src="https://github.com/user-attachments/assets/f01eea96-de28-487b-b500-f39377507fa0" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/a7284e4e-4b62-4090-9e39-b1a3acd8d97c" />|
+|ERD|
+|:---:|
+|<img width="1000" alt="image" src="https://github.com/user-attachments/assets/f01eea96-de28-487b-b500-f39377507fa0" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/a7284e4e-4b62-4090-9e39-b1a3acd8d97c" />|
 
 <br/>
 
