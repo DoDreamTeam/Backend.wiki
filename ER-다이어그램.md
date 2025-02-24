@@ -1,14 +1,14 @@
 ## 목차
-- [ERD](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#erd)
-- [사용자(users) + 알림(notifications)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90users--%EC%95%8C%EB%A6%BCnotifications)
-- [문제집(book) + 문제집 북마크(bookmark)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EB%AC%B8%EC%A0%9C%EC%A7%91book--%EB%AC%B8%EC%A0%9C%EC%A7%91-%EB%B6%81%EB%A7%88%ED%81%ACbookmark)
-- [문제집 댓글(book_comment) + 문제집 댓글 좋아요(book_comment_like)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EB%AC%B8%EC%A0%9C%EC%A7%91-%EB%8C%93%EA%B8%80book_comment--%EB%AC%B8%EC%A0%9C%EC%A7%91-%EB%8C%93%EA%B8%80-%EC%A2%8B%EC%95%84%EC%9A%94book_comment_like)
-- [사용자의 문제집(user_book) + 문제(question)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EB%AC%B8%EC%A0%9C%EC%A7%91user_book--%EB%AC%B8%EC%A0%9Cquestion)
-- [사용자가 푼 문제들(user_answer)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%ED%91%BC-%EB%AC%B8%EC%A0%9C%EB%93%A4user_answer)
-- [문제 댓글(question_comment) + 문제 댓글 좋아요(question_comment_like)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EB%AC%B8%EC%A0%9C-%EB%8C%93%EA%B8%80question_comment--%EB%AC%B8%EC%A0%9C-%EB%8C%93%EA%B8%80-%EC%A2%8B%EC%95%84%EC%9A%94question_comment_like)
-- [스터디(study) + 스터디 멤버(studyMember)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EC%8A%A4%ED%84%B0%EB%94%94study--%EC%8A%A4%ED%84%B0%EB%94%94-%EB%A9%A4%EB%B2%84studymember)
-- [공지사항(notice) + 공지사항 댓글(notice_comment)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%ADnotice--%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-%EB%8C%93%EA%B8%80notice_comment)
-- [공지사항 댓글 좋아요(notice_comment_like) + 문제 추가(study_user_answer)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8/_edit#%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-%EB%8C%93%EA%B8%80-%EC%A2%8B%EC%95%84%EC%9A%94notice_comment_like--%EB%AC%B8%EC%A0%9C-%EC%B6%94%EA%B0%80study_user_answer)
+- [ERD](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#erd)
+- [사용자(users) + 알림(notifications)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EC%82%AC%EC%9A%A9%EC%9E%90users--%EC%95%8C%EB%A6%BCnotifications)
+- [문제집(book) + 문제집 북마크(bookmark)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EB%AC%B8%EC%A0%9C%EC%A7%91book--%EB%AC%B8%EC%A0%9C%EC%A7%91-%EB%B6%81%EB%A7%88%ED%81%ACbookmark)
+- [문제집 댓글(book_comment) + 문제집 댓글 좋아요(book_comment_like)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EB%AC%B8%EC%A0%9C%EC%A7%91-%EB%8C%93%EA%B8%80book_comment--%EB%AC%B8%EC%A0%9C%EC%A7%91-%EB%8C%93%EA%B8%80-%EC%A2%8B%EC%95%84%EC%9A%94book_comment_like)
+- [사용자의 문제집(user_book) + 문제(question)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EC%82%AC%EC%9A%A9%EC%9E%90%EC%9D%98-%EB%AC%B8%EC%A0%9C%EC%A7%91user_book--%EB%AC%B8%EC%A0%9Cquestion)
+- [사용자가 푼 문제들(user_answer)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EC%82%AC%EC%9A%A9%EC%9E%90%EA%B0%80-%ED%91%BC-%EB%AC%B8%EC%A0%9C%EB%93%A4user_answer)
+- [문제 댓글(question_comment) + 문제 댓글 좋아요(question_comment_like)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EB%AC%B8%EC%A0%9C-%EB%8C%93%EA%B8%80question_comment--%EB%AC%B8%EC%A0%9C-%EB%8C%93%EA%B8%80-%EC%A2%8B%EC%95%84%EC%9A%94question_comment_like)
+- [스터디(study) + 스터디 멤버(studyMember)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EC%8A%A4%ED%84%B0%EB%94%94study--%EC%8A%A4%ED%84%B0%EB%94%94-%EB%A9%A4%EB%B2%84studymember)
+- [공지사항(notice) + 공지사항 댓글(notice_comment)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%ADnotice--%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-%EB%8C%93%EA%B8%80notice_comment)
+- [공지사항 댓글 좋아요(notice_comment_like) + 문제 추가(study_user_answer)](https://github.com/DoDreamTeam/Backend/wiki/ER-%EB%8B%A4%EC%9D%B4%EC%96%B4%EA%B7%B8%EB%9E%A8#%EA%B3%B5%EC%A7%80%EC%82%AC%ED%95%AD-%EB%8C%93%EA%B8%80-%EC%A2%8B%EC%95%84%EC%9A%94notice_comment_like--%EB%AC%B8%EC%A0%9C-%EC%B6%94%EA%B0%80study_user_answer)
 
 <br/>
 
