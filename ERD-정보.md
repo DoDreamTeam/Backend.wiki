@@ -16,6 +16,7 @@
 |ERD|
 |:---:|
 |<img width="1000" alt="image" src="https://github.com/user-attachments/assets/15aa0ab2-95a4-4a53-ab96-438e197af493" />|<img width="600" alt="image" src="https://github.com/user-attachments/assets/a7284e4e-4b62-4090-9e39-b1a3acd8d97c" />|
+- 총 17개 테이블로 구성했으며, 기본적으로 한 테이블에 많은 필드를 추가하지 않는 방향으로 DB 설계를 하였습니다.
 
 <br/>
 
@@ -26,6 +27,7 @@
 - users 테이블
   - 사용자 정보를 관리하며, `refresh_token`을 포함하여 `OAuth` 기반 로그인 기능을 지원할 수 있도록 설계하였습니다.
   - `provider_id`와 `provider` 필드를 통해 소셜 로그인(Google, Kakao, Naver 등)을 연동할 수 있도록 설계하였습니다.
+  - 여러 다른 테이블과 연결되어 사용자의 활동(문제집, 문제, 댓글, 스터디 등)을 추적할 수 있도록 구성하였습니다.
 - notifications 테이블
   - `user_id` 를 통해 특정 사용자에게 알림을 제공하도록 설계하였습니다.
   - 특정 이벤트(문제집 댓글 추가, 스터디 문제 댓글 추가, 스터디 가입 신청 등)발생 시 사용자에게 알림을 제공할 수 있도록 설계하였습니다.
