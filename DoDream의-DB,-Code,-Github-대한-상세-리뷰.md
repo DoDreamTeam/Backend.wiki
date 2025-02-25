@@ -1,7 +1,7 @@
 
 ## 1. DB
 
-### 장점
+### ✅ 장점
 - 정규화 및 무결성 유지
   - 모든 주요 엔티티(Users, Study, Book, Question, Notice 등)가 분리되어 있어 정규화가 잘 이루어짐
     - `users`, `study`, `book`, `question` 등이 별도의 테이블로 구성됨
@@ -19,7 +19,7 @@
   - `bookmark` 테이블을 통해 사용자가 문제집을 북마크할 수 있도록 설계
   - `user_book`을 통해 사용자가 어떤 문제집을 보유하고 있는지 확인 가능(마이페이지에서 관리하도록 구현)
 
-### 개선할 점
+### ⚠️ 개선할 점 및 성능 최적화
 - `ON DELETE CASCADE` 정책 적용 검토
   - 예를 들어 `users`를 삭제할 경우, 관련된 `bookmark`, `study_member`, `user_book`, `user_answer` 등의 데이터를 자동 삭제하는 정책이 필요
   - 이를 통해 데이터 정합성을 유지할 수 있음
@@ -68,13 +68,37 @@ ALTER TABLE study ADD FOREIGN KEY (category_id) REFERENCES category(id);
   - 모든 테이블에 `is_delted BOOLEAN DEFAULT FALSE`를 추가하고, DELETE 대신 UPDATE로 is_deleted 값을 변경하는 방식 사용
   - 데이터 삭제 시 `hard delete` 보다 `soft delete`를 사용하면 복구가 가능하고 데이터 무결성을 유지할 수 있음
 
+<details>
+<summary> example.sql </summary>
+
+``` sql
+UPDATE study SET is_deleted = TRUE WHERE id = 1;   
+```
+</details>
+
+<br/>
+
 ## 2. Github 
 
-### PR
+### ✅ 장점
+- Github Project 를 활용하여 Github의 Issue, Commit, Push, Pull Request 기능과 연동하여 프로젝트의 전반적인 관리 수행
+- Github Action 을 활용한 Frontend, Backend 배포 자동화 구축
+- Git 브랜치 전략을 사전에 수립하여 브랜치별 역할 분리 및 실시간 코드 관리
+- 이슈 템플릿을 생성하여 이슈 발행 시 일관성 있는 내용을 작성할 수 있도록 구성
+- 코드 리뷰를 통해 작성한 코드의 내용과 날짜를 팀원들과 공유
 
+### ⚠️ 개선할 점
+- 간혹 PR을 올릴 때 작업 단위별로 올리지 않고 작업한 내용을 한꺼번에 commit/push 하는 바람에 코드 리뷰에 많은 시간을 허비하는 경우가 발생
+  - PR을 한꺼번에 올리게 되면 코드 리뷰할 때 확인해야 할 내용이 많아지기 때문에 질 좋은 코드 리뷰가 어려울 수 있음
+  - 작은 단위로 나눠서 코드를 분석하고 수정하는 작업을 통해 문제와 오류를 더 빨리 찾아낼 수 있음
+- 코드 리뷰가 마치 통과/미통과인 것처럼 인식되는 경우가 있었음
+  - 코드 리뷰는 개발자가 개발을 잘할 수 있도록 서로의 문제점을 공유하며 효율적이고 유연한 코드를 작성하기 위한 과정임
+  - 코드 리뷰가 단순히 개발 업무를 다 끝냈다는 식의 개념으로 인식이 되어서는 안 된다는 생각이 들었음
+  - 코드 리뷰는 개발에 있어 생각의 폭을 넓히고 개발자 개인의 역량을 발전시키기 위한 목적으로 하는 것임을 인식해야 함
+
+<br/>
 
 ## 3. Code
-
 
 ### JPA
 
