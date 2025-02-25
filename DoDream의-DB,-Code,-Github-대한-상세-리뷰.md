@@ -2228,7 +2228,7 @@ public void runDeleteNotificationJob() throws JobInstanceAlreadyCompleteExceptio
 
 ### 1️⃣1️⃣ Test Code
 <details>
-<summary> NoticeServiceTest.java </summary>
+<summary> 공지사항(Notice) 서비스 테스트 코드의 일부내용 </summary>
 
 ``` java
     // @DisplayName("공지사항 내용 업데이트")
@@ -2261,6 +2261,233 @@ public void runDeleteNotificationJob() throws JobInstanceAlreadyCompleteExceptio
   - "공지사항 내용 업데이트" -> "스터디 파트의 공지사항 내용에 대한 업데이트 확인 과정입니다."
 
 
+<details>
+<summary> NoticeServiceTest.java </summary>
 
+``` java
+package com.dodream.study.service;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import com.dodream.common.enumtype.Category;
+import com.dodream.common.exception.BaseException;
+import com.dodream.common.exception.ErrorCode;
+import com.dodream.study.domain.NoticeRequest;
+import com.dodream.study.domain.NoticeResponse;
+import com.dodream.study.domain.UpdateNoticeRequest;
+import com.dodream.study.domain.UpdateNoticeResponse;
+import com.dodream.study.entity.Notice;
+import com.dodream.study.entity.Study;
+import com.dodream.study.enumtype.RoleEnum;
+import com.dodream.study.repository.NoticeRepository;
+import com.dodream.study.repository.StudyMemberRepository;
+import com.dodream.study.repository.StudyRepository;
+import com.dodream.user.entity.User;
+import java.util.Optional;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.junit.jupiter.MockitoExtension;
+
+@ExtendWith(MockitoExtension.class)
+class NoticeServiceTest {
+
+    @InjectMocks
+    private NoticeServiceImpl noticeService;
+
+    @Mock
+    private NoticeRepository noticeRepository;
+
+    @Mock
+    private StudyRepository studyRepository;
+
+    @Mock
+    private StudyMemberRepository studyMemberRepository;
+
+    private User user;
+    private Study study;
+    private Notice notice;
+
+    @BeforeEach
+    void setUp() {
+        user = User.builder()
+            .id(1L)
+            .username("testUser")
+            .provider("provider1")
+            .providerId("1")
+            .build();
+
+        study = Study.builder()
+            .id(1L)
+            .title("Test Study")
+            .user(user)
+            .category(Category.CATEGORY_ETC)
+            .description("Study Description")
+            .build();
+
+        notice = Notice.builder()
+            .id(1L)
+            .study(study)
+            .content("테스트 공지사항")
+            .build();
+
+    }
+
+    @DisplayName("공지사항 추가")
+    @Test
+    public void testCreateNotice() {
+        // given (사전 준비)
+        NoticeRequest request = NoticeRequest.builder()
+            .content("새로운 공지사항")
+            .isDeleted(false)
+            .build();
+
+        // when (테스트 진행할 행위)
+        when(studyRepository.findById(study.getId())).thenReturn(Optional.of(study));
+        when(noticeRepository.findDeletedEmptyContentNoticeByStudyId(study.getId())).thenReturn(Optional.empty());
+        when(studyMemberRepository.findRoleByStudyIdAndUserId(study.getId(), user.getId())).thenReturn(Optional.of(
+            RoleEnum.ROLE_LEADER));
+        when(noticeRepository.save(any(Notice.class))).thenReturn(notice);
+
+        NoticeResponse response = noticeService.createNotice(study.getId(), request, user);
+
+        // then (행위에 대한 결과 검증)
+        assertThat(response.getContent()).isEqualTo("테스트 공지사항");
+        verify(noticeRepository).save(any(Notice.class));
+    }
+
+    @DisplayName("공지사항 추가 시 예외 발생 - 스터디를 찾지 못하는 경우")
+    @Test
+    public void createNoticeWhenNotFoundStudy() {
+        // given (사전 준비)
+        NoticeRequest request = NoticeRequest.builder()
+            .content("New Notice Content")
+            .isDeleted(false).build();
+
+        // when (테스트 진행할 행위)
+        when(studyRepository.findById(study.getId())).thenReturn(Optional.empty());
+
+        BaseException exception = assertThrows(BaseException.class, () -> {
+            noticeService.createNotice(study.getId(), request, user);
+        });
+
+        // then (행위에 대한 결과 검증)
+        assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.STUDY_NOT_FOUND);
+
+    }
+
+    @DisplayName("공지사항 내용 업데이트")
+    @Test
+    public void testUpdateNotice() {
+        // given (사전 준비)
+        UpdateNoticeRequest request = new UpdateNoticeRequest();
+        request.setContent("공지사항 업데이트");
+        request.setDeleted(false);
+
+        // when (테스트 진행할 행위)
+        when(noticeRepository.findById(notice.getId())).thenReturn(Optional.of(notice));
+        when(studyMemberRepository.findRoleByStudyIdAndUserId(study.getId(), user.getId())).thenReturn(Optional.of(RoleEnum.ROLE_LEADER));
+
+        UpdateNoticeResponse response = noticeService.updateNotice(notice.getId(), request, user);
+
+        // then (행위에 대한 결과 검증)
+        assertThat(response.getContent()).isEqualTo("공지사항 업데이트");
+        verify(noticeRepository, times(1)).findById(notice.getId());
+    }
+
+    @DisplayName("공지사항 업데이트 시 예외 발생 - 공지사항 찾지 못하는 경우")
+    @Test
+    public void updateNoticeWhenNotFoundNotice() {
+        // given (사전 준비)
+        UpdateNoticeRequest request = new UpdateNoticeRequest();
+        request.setContent("공지사항 업데이트");
+        request.setDeleted(false);
+
+        // when (테스트 진행할 행위)
+        when(noticeRepository.findById(notice.getId())).thenReturn(Optional.empty());
+
+        BaseException exception = assertThrows(BaseException.class, () -> {
+            noticeService.updateNotice(notice.getId(), request, user);
+        });
+
+        // then (행위에 대한 결과 검증)
+        assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.NOTICE_NOT_FOUND);
+    }
+
+    @DisplayName("공지사항 삭제")
+    @Test
+    public void testDeleteNotice() {
+        // when (테스트 진행할 행위)
+        // then (행위에 대한 결과 검증)
+        when(noticeRepository.findById(notice.getId())).thenReturn(Optional.of(notice));
+        when(studyMemberRepository.findRoleByStudyIdAndUserId(study.getId(), user.getId())).thenReturn(Optional.of(RoleEnum.ROLE_LEADER));
+
+        UpdateNoticeResponse response = noticeService.deleteNotice(study.getId(), notice.getId(), user);
+
+        assertThat(response.isDeleted()).isTrue();
+        verify(noticeRepository, times(1)).findById(notice.getId());
+    }
+
+    @DisplayName("공지사항 조회")
+    @Test
+    public void testGetNotice() {
+        // when (테스트 진행할 행위)
+        // then (행위에 대한 결과 검증)
+        when(noticeRepository.findByStudyIdAndNoticeId(study.getId(), notice.getId())).thenReturn(Optional.of(notice));
+
+        NoticeResponse response = noticeService.getNoticeByStudyId(study.getId(), user);
+
+        assertThat(response.getContent()).isEqualTo("테스트 공지사항");
+        verify(noticeRepository, times(1)).findByStudyIdAndNoticeId(study.getId(), notice.getId());
+    }
+
+    @DisplayName("공지사항 조회 시 예외 발생 - 공지사항 찾지 못하는 경우")
+    @Test
+    public void testGetNoticeWhenNotFoundNotice() {
+        // when (테스트 진행할 행위)
+        // then (행위에 대한 결과 검증)
+        when(noticeRepository.findByStudyIdAndNoticeId(study.getId(), notice.getId())).thenReturn(Optional.empty());
+
+        BaseException exception = assertThrows(BaseException.class, () -> {
+            noticeService.getNoticeByStudyId(study.getId(), user);
+        });
+
+        assertThat(exception.getErrorCode()).isEqualTo(ErrorCode.NOTICE_NOT_FOUND);
+    }
+
+}   
+```
+</details>
+
+**✅ 장점**
+- Given-When-Then 패턴 사용하여 테스트를 구조적으로 구성
+- `Mockito`를 활용하여 `when().thenReturn()`을 통해 예상되는 동작을 미리 정의
+- `verify()`를 사용하여 메서드 호출 여부를 확인
+- `assertThrows(BaseException.class, () -> { ... })`를 사용하여 예외 발생 여부 검증
+- `ErrorCode`를 활용하여 발생한 예외가 정확한지 검증
+
+
+**⚠️ 개선할 점**
+- `testCreateNotice()`테스트에서 assertThat(response.getContent()).isEqualTo("테스트 공지사항");는 예상된 값과 실제 저장된 값이 다를 수 있음
+- 저장된 값이 `noticeRepository.save(any(Notice.class))`에서 반환된 객체인지 확인 필요
+- 더 정확한 검증을 위해서는 `response.getContent()`가 `request.getContent()`와 같은지 확인하는 것이 좋음
+  - 생성된 값과 반환된 값이 같은지 확인하는 것이 더 정확한 테스트 결과를 얻을 수 있음
+
+```java
+assertThat(response.getContent()).isEqualTo(request.getContent());
+```
+
+- 테스트 메서드 네이밍 일관성 유지
+  - 일부 테스트 메서드는 `testCreateNotice()`, `testUpdateNotice()`처럼 `test`접두사를 사용하고 있는데 일부는 `createNoticeWhenNotFoundStudy()`처럼 `test`를 생략
+  - 일관된 네이밍 스타일을 유지하면 가독성이 향상됨
+  - 예를 들어 `shouldCreateNoticeSuccessfully()`, `shouldThrowExceptionWhenStudyNotFound()`등의 네이밍을 사용하면 좋을 듯
 
 
