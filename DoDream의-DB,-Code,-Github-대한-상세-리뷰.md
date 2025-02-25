@@ -98,14 +98,14 @@ UPDATE study SET is_deleted = TRUE WHERE id = 1;
 
 <br/>
 
-## 3. Code
+## 3. Code(JPA, Redis, Java...)
 
-### JPA
-
-
+### ✅ 장점
 
 
-### Redis
+
+### ⚠️ 개선할 점
+
 
 
 
