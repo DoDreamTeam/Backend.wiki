@@ -105,7 +105,33 @@ UPDATE study SET is_deleted = TRUE WHERE id = 1;
 
 
 ### ⚠️ 개선할 점
+- 테스트 코드 작성 시 @DisplayName의 내용을 좀 더 상세하게 작성하지 못함
+  - "공지사항 내용 업데이트" -> "스터디 파트의 공지사항 내용에 대한 업데이트 확인 과정입니다."
+<details>
+<summary> NoticeServiceTest.java </summary>
 
+``` java
+    // @DisplayName("공지사항 내용 업데이트")
+    @DisplayName("스터디 파트의 공지사항 내용에 대한 업데이트 확인 과정입니다.")
+    @Test
+    public void testUpdateNotice() {
+        // given (사전 준비)
+        UpdateNoticeRequest request = new UpdateNoticeRequest();
+        request.setContent("공지사항 업데이트");
+        request.setDeleted(false);
+
+        // when (테스트 진행할 행위)
+        when(noticeRepository.findById(notice.getId())).thenReturn(Optional.of(notice));
+        when(studyMemberRepository.findRoleByStudyIdAndUserId(study.getId(), user.getId())).thenReturn(Optional.of(RoleEnum.ROLE_LEADER));
+
+        UpdateNoticeResponse response = noticeService.updateNotice(notice.getId(), request, user);
+
+        // then (행위에 대한 결과 검증)
+        assertThat(response.getContent()).isEqualTo("공지사항 업데이트");
+        verify(noticeRepository, times(1)).findById(notice.getId());
+    }
+```
+</details>
 
 
 
