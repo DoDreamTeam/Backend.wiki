@@ -2144,7 +2144,7 @@ public class DeleteNotificationScheduler {
      - 개선: `@Modifying @Query`를 사용하여 직접 DB에서 삭제 처리하는 방식으로 변경
   - 트랜잭션 관리
      - `Tasklet`내부에서는 명시적인 트랜잭션이 없기 때문에, 대량 삭제 시 롤백이 필요한 경우 `@Transactional`을 활용하는 것이 좋음
-  - `findAll -> `deleteAll` 방식 대신, 단일 쿼리로 삭제하기 때문에 성능이 개선됨  
+  - `findAll -> deleteAll` 방식 대신, 단일 쿼리로 삭제하기 때문에 성능이 개선됨  
 
 <details>
 <summary> 개선 코드 </summary>
