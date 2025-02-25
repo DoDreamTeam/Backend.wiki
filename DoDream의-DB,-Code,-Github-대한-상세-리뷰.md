@@ -774,7 +774,10 @@ private Category category = Category.CATEGORY_ETC;
 ```
 </details>
 - 프로젝트에서는 Study 엔티티에만 `@AllArgsConstructor(access = AccessLevel.PROTECTED`), `@NoArgsConstructor(access = AccessLevel.PROTECTED)`를 적용했는데 다른 엔티티에도 AccessLevel을 잘 활용하여 적용하면서 진행을 했어야 함. 이 부분에 대하여 앞으로 엔티티 개발 시 숙지할 것(아래 그림 참고)
-<img width="500" alt="image" src="https://github.com/user-attachments/assets/9c70b025-87e3-4f8f-9135-11cf4d913e17" />
+
+|엔티티 코드 참고|
+|:---:|
+|<img width="600" alt="image" src="https://github.com/user-attachments/assets/9c70b025-87e3-4f8f-9135-11cf4d913e17" />|
 
 <br/>
 
