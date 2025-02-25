@@ -39,6 +39,6 @@
 - 문제 답변할 때 답변 내용에 소스 코드까지 작성할 수 있도록 구현을 하지 못한 부분이 아쉬웠습니다.
 - 문제집의 문제 형태를 객관식, 주관식 문제 형태로 구현을 하지 못한 부분이 아쉬웠습니다.
 - 코드 관련하여 기술적인 아쉬움에 대한 상세 리뷰를 통해 다음에 개발을 하는 경우 더욱더 주의해서 개발해야 함을 되새겼습니다.
-  - [프로젝트 때 작성한 코드에 대하여](https://github.com/DoDreamTeam/Backend/wiki/DoDream-%EC%BD%94%EB%93%9C%EC%97%90-%EB%8C%80%ED%95%9C-%EC%83%81%EC%84%B8-%EB%A6%AC%EB%B7%B0(%EC%BD%94%EB%93%9C%EC%97%90-%EB%8C%80%ED%95%9C-%EC%88%99%EA%B3%A0))  
+  - [프로젝트 때 작성한 코드에 대하여](https://github.com/DoDreamTeam/Backend/wiki/DoDream%EC%9D%98-DB,-Code,-Github-%EB%8C%80%ED%95%9C-%EC%83%81%EC%84%B8-%EB%A6%AC%EB%B7%B0)
 
 
