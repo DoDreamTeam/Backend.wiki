@@ -1246,7 +1246,7 @@ public class MyPageServiceImpl implements MyPageService {
 
 - `AwsS3Info`사용 방식 개선 필요
   - `AwsS3Info`는 `@Component`로 관리되지만, `MyPageServiceImpl`내에서 `static final`로 인스턴스를 생성하고 있음
-  - 이는 스프링 빈 관리 원칙을 위반하는 것이며 싱글톤 객체의 상태 관리를 초래할 수 있음
+  - 이는 스프링 빈 관리 원칙을 위반하는 것이며 싱글톤 객체의 상태 관리의 문제를 초래할 수 있음
 - `AwsS3Info`의 싱글톤 빈 문제
   - `@Component`어노테이션으로 인해 **싱글톤 빈**으로 관리됨
   - 즉, 애플리케이션이 실행될 때 한 번만 생성되고, 모든 곳에서 같은 객체를 공유하게 됨  
