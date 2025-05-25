@@ -11,7 +11,7 @@
 - 역할(Role) 및 상태(State) 관리 명시
   - `study_member` 테이블에서 `role(LEADER, MEMBER, WAITING)`을 관리하여 스터디 그룹 내 역할을 명확하게 구분
   - `user_answer.evaluation (EVALUATION_BEFORE, EVALUATION_DONE, EVALUATION_SOSO, EVALUATION_UNKNOWN)` 을 활용하여 사용자의 문제 평가 상태를 저장
-- 확장성을 고려한 좋아요(Lik) 및 댓글(Comment) 기능 분리
+- 확장성을 고려한 좋아요(Like) 및 댓글(Comment) 기능 분리
   - `notice_comment`, `question_comment`, `book_comment` 등으로 각각의 도메인에서 댓글을 관리
   - `*_comment_like` 테이블을 별도로 분리하여 좋아요(Like) 기능을 독립적으로 관리
     - 댓글이 많아져도 성능 저하 없이 확장 가능 (ex. `question_comment_like (quecomment_id, user_id)`
